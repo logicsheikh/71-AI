@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "status": "planned-for-phase-5",
+  "tokenizer_type": "bpe",
+  "vocab_size": 32000,
+  "min_frequency": 2,
+  "model_max_length": 1024,
+  "normalization": "NFC",
+  "special_tokens": [
+    "<unk>",
+    "<bos>",
+    "<eos>",
+    "<pad>"
+  ],
+  "padding_side": "right",
+  "train_corpus": "data/processed/<date>/train.jsonl",
+  "output_dir": "artifacts/tokenizer"
+}

@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/logicsheikh/71-AI/blob/main/dataset/schemas/registry.schema.json",
+  "title": "71-AI dataset source registry",
+  "type": "object",
+  "required": ["schema_version", "sources"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "url",
+          "collector",
+          "language",
+          "license",
+          "license_url",
+          "attribution",
+          "enabled",
+          "params"
+        ],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"},
+          "name": {"type": "string", "minLength": 1},
+          "url": {"type": "string", "pattern": "^https://"},
+          "collector": {"type": "string", "enum": ["huggingface_rows"]},
+          "language": {"type": "string", "enum": ["bn", "en"]},
+          "license": {"type": "string", "minLength": 1},
+          "license_url": {"type": "string", "pattern": "^https://"},
+          "attribution": {"type": "string", "minLength": 1},
+          "terms_url": {"type": "string"},
+          "enabled": {"type": "boolean"},
+          "params": {
+            "type": "object",
+            "properties": {
+              "dataset": {"type": "string"},
+              "config": {"type": "string"},
+              "split": {"type": "string"},
+              "offset": {"type": "integer", "minimum": 0},
+              "limit": {"type": "integer", "minimum": 1},
+              "page_size": {"type": "integer", "minimum": 1, "maximum": 100},
+              "text_field": {"type": "string"},
+              "id_field": {"type": "string"},
+              "title_field": {"type": "string"},
+              "url_field": {"type": "string"}
+            }
+          }
+        }
+      }
+    }
+  }
+}

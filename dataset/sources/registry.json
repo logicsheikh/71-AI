@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "hf-wikipedia-bn",
+      "name": "Bengali Wikipedia (Wikimedia dump subset via Hugging Face)",
+      "url": "https://huggingface.co/datasets/wikimedia/wikipedia",
+      "collector": "huggingface_rows",
+      "language": "bn",
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "Wikimedia Foundation and Bengali Wikipedia contributors",
+      "terms_url": "https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use",
+      "enabled": true,
+      "params": {
+        "dataset": "wikimedia/wikipedia",
+        "config": "20231101.bn",
+        "split": "train",
+        "offset": 0,
+        "limit": 20,
+        "text_field": "text",
+        "id_field": "id",
+        "title_field": "title",
+        "url_field": "url"
+      }
+    },
+    {
+      "id": "hf-wikipedia-en",
+      "name": "English Wikipedia (Wikimedia dump subset via Hugging Face)",
+      "url": "https://huggingface.co/datasets/wikimedia/wikipedia",
+      "collector": "huggingface_rows",
+      "language": "en",
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "Wikimedia Foundation and English Wikipedia contributors",
+      "terms_url": "https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use",
+      "enabled": true,
+      "params": {
+        "dataset": "wikimedia/wikipedia",
+        "config": "20231101.en",
+        "split": "train",
+        "offset": 0,
+        "limit": 20,
+        "text_field": "text",
+        "id_field": "id",
+        "title_field": "title",
+        "url_field": "url"
+      }
+    },
+    {
+      "id": "hf-fineweb2-bn",
+      "name": "FineWeb-2 Bengali (ben_Beng)",
+      "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-2",
+      "collector": "huggingface_rows",
+      "language": "bn",
+      "license": "ODC-BY-1.0",
+      "license_url": "https://opendatacommons.org/licenses/by/1-0/",
+      "attribution": "FineWeb-2 contributors (Hugging Face)",
+      "terms_url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-2",
+      "enabled": true,
+      "params": {
+        "dataset": "HuggingFaceFW/fineweb-2",
+        "config": "ben_Beng",
+        "split": "train",
+        "offset": 0,
+        "limit": 20,
+        "text_field": "text",
+        "id_field": "id",
+        "title_field": "",
+        "url_field": "url"
+      }
+    },
+    {
+      "id": "hf-fineweb-en",
+      "name": "FineWeb English (sample-10BT)",
+      "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb",
+      "collector": "huggingface_rows",
+      "language": "en",
+      "license": "ODC-BY-1.0",
+      "license_url": "https://opendatacommons.org/licenses/by/1-0/",
+      "attribution": "FineWeb contributors (Hugging Face)",
+      "terms_url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb",
+      "enabled": true,
+      "params": {
+        "dataset": "HuggingFaceFW/fineweb",
+        "config": "sample-10BT",
+        "split": "train",
+        "offset": 0,
+        "limit": 20,
+        "text_field": "text",
+        "id_field": "id",
+        "title_field": "",
+        "url_field": "url"
+      }
+    }
+  ]
+}

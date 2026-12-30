@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/logicsheikh/71-AI/blob/main/dataset/schemas/raw-record.schema.json",
+  "title": "71-AI raw dataset record",
+  "type": "object",
+  "required": [
+    "id",
+    "source_id",
+    "source_url",
+    "language",
+    "license",
+    "license_url",
+    "attribution",
+    "title",
+    "url",
+    "text",
+    "collected_at"
+  ],
+  "properties": {
+    "id": {"type": "string", "minLength": 1},
+    "source_id": {"type": "string", "minLength": 1},
+    "source_url": {"type": "string", "pattern": "^https://"},
+    "language": {"type": "string", "enum": ["bn", "en"]},
+    "license": {"type": "string", "minLength": 1},
+    "license_url": {"type": "string", "pattern": "^https://"},
+    "attribution": {"type": "string", "minLength": 1},
+    "title": {"type": "string"},
+    "url": {"type": "string", "minLength": 1},
+    "text": {"type": "string", "minLength": 1},
+    "collected_at": {"type": "string", "minLength": 1}
+  }
+}

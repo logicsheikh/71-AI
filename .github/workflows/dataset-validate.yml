@@ -1,0 +1,108 @@
+name: Dataset Validate
+
+on:
+  workflow_dispatch:
+    inputs:
+      clean_run_id:
+        description: "Run ID of a Dataset Clean run (leave empty to collect + clean fresh)"
+        required: false
+        default: ""
+        type: string
+      date:
+        description: "UTC date label YYYY-MM-DD (leave empty for today)"
+        required: false
+        default: ""
+        type: string
+      commit_report:
+        description: "Commit updated reports/ to the default branch"
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dataset-validate-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Download processed dataset artifact
+        if: inputs.clean_run_id != ''
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: processed-dataset
+          path: data/processed
+          run-id: ${{ inputs.clean_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Collect and clean fresh dataset
+        if: inputs.clean_run_id == ''
+        env:
+          INPUT_DATE: ${{ inputs.date }}
+        run: |
+          set -euo pipefail
+          python scripts/validate_registry.py
+          if [ -n "$INPUT_DATE" ]; then
+            python scripts/collect.py --date "$INPUT_DATE"
+            python scripts/clean.py --date "$INPUT_DATE"
+          else
+            python scripts/collect.py
+            python scripts/clean.py
+          fi
+
+      - name: Validate dataset
+        env:
+          INPUT_DATE: ${{ inputs.date }}
+        run: |
+          set -euo pipefail
+          if [ -n "$INPUT_DATE" ]; then
+            python scripts/validate_dataset.py --date "$INPUT_DATE"
+          else
+            python scripts/validate_dataset.py
+          fi
+
+      - name: Build statistics report
+        env:
+          INPUT_DATE: ${{ inputs.date }}
+        run: |
+          set -euo pipefail
+          if [ -n "$INPUT_DATE" ]; then
+            python scripts/build_report.py --date "$INPUT_DATE"
+          else
+            python scripts/build_report.py
+          fi
+
+      - name: Upload dataset report artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dataset-report
+          path: reports/
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Commit updated report
+        if: inputs.commit_report
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports
+          if git diff --cached --quiet; then
+            echo "No report changes to commit."
+          else
+            git commit -m "chore(dataset): update dataset statistics report"
+            git push
+          fi

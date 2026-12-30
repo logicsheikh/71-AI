@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/logicsheikh/71-AI/blob/main/dataset/schemas/document.schema.json",
+  "title": "71-AI processed dataset document",
+  "type": "object",
+  "required": [
+    "id",
+    "source_id",
+    "source_url",
+    "language",
+    "detected_language",
+    "license",
+    "license_url",
+    "attribution",
+    "title",
+    "url",
+    "text",
+    "char_count",
+    "word_count",
+    "content_hash",
+    "simhash",
+    "split",
+    "collected_at",
+    "pii_redactions"
+  ],
+  "properties": {
+    "id": {"type": "string", "minLength": 1},
+    "source_id": {"type": "string", "minLength": 1},
+    "source_url": {"type": "string", "pattern": "^https://"},
+    "language": {"type": "string", "enum": ["bn", "en"]},
+    "detected_language": {"type": "string", "enum": ["bn", "en"]},
+    "license": {"type": "string", "minLength": 1},
+    "license_url": {"type": "string", "pattern": "^https://"},
+    "attribution": {"type": "string", "minLength": 1},
+    "title": {"type": "string"},
+    "url": {"type": "string", "minLength": 1},
+    "text": {"type": "string", "minLength": 1},
+    "char_count": {"type": "integer", "minimum": 1},
+    "word_count": {"type": "integer", "minimum": 1},
+    "content_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "simhash": {"type": "string", "pattern": "^[0-9a-f]{16}$"},
+    "split": {"type": "string", "enum": ["train", "validation"]},
+    "collected_at": {"type": "string", "minLength": 1},
+    "pii_redactions": {
+      "type": "object",
+      "properties": {
+        "email": {"type": "integer", "minimum": 0},
+        "phone": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": false
+    }
+  }
+}

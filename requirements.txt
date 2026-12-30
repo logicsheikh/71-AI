@@ -1,0 +1,16 @@
+# 71-AI dependencies, pinned for reproducibility.
+#
+# The dataset pipeline (phases 1-4) is standard-library only. The entries
+# below are needed as later phases are implemented and for running the test
+# suite. GitHub Actions dataset workflows install only what they need.
+
+# Testing
+pytest==9.2.0
+
+# Phase 5-7 stack (installed when those phases are enabled)
+tokenizers==1.0.1
+torch==2.16.0
+safetensors==0.8.0
+datasets==5.2.0
+pyarrow==27.0.0
+PyYAML==6.0.5

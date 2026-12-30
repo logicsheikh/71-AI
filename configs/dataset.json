@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "registry_path": "dataset/sources/registry.json",
+  "data_dir": "data",
+  "reports_dir": "reports",
+  "dist_dir": "dist",
+  "default_collect_limit": 20,
+  "user_agent": "71-AI-dataset-collector/0.1 (+https://github.com/logicsheikh/71-AI)",
+  "request_timeout_seconds": 30,
+  "max_retries": 3,
+  "request_delay_seconds": 0.5,
+  "min_chars": 200,
+  "max_chars": 500000,
+  "min_letters": 100,
+  "min_unique_word_ratio": 0.25,
+  "language_thresholds": {
+    "bn": {
+      "min_bengali_ratio": 0.45
+    },
+    "en": {
+      "min_latin_ratio": 0.65
+    }
+  },
+  "validation_fraction": 0.05,
+  "split_seed": "71-ai-dataset-v1",
+  "near_duplicate": {
+    "enabled": true,
+    "shingle_size": 3,
+    "max_hamming_distance": 3
+  },
+  "allowed_licenses": [
+    "CC-BY-SA-4.0",
+    "CC-BY-4.0",
+    "CC0-1.0",
+    "ODC-BY-1.0",
+    "MIT",
+    "Apache-2.0"
+  ]
+}
