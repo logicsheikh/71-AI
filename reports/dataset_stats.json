@@ -1,0 +1,276 @@
+{
+  "schema_version": 1,
+  "dataset": "71-AI",
+  "dataset_version": "71-ai-dataset-2026-12-30",
+  "date": "2026-12-30",
+  "generated_at": "2026-12-30T14:38:28Z",
+  "pipeline_version": "0.1.0",
+  "documents_sha256": "fb2cd35ea359126e6143c72e8f752d641e10a6d717bffbca0a969b05a0f4a3b2",
+  "totals": {
+    "documents": 78,
+    "characters": 1167892,
+    "words": 178992,
+    "approx_tokens": 291973,
+    "approx_tokens_note": "Rough character/4 estimate only; the custom tokenizer is trained in Phase 5."
+  },
+  "languages": {
+    "bn": {
+      "documents": 39,
+      "share": 0.5,
+      "characters": 535179
+    },
+    "en": {
+      "documents": 39,
+      "share": 0.5,
+      "characters": 632713
+    }
+  },
+  "splits": {
+    "train": {
+      "documents": 74,
+      "share": 0.9487
+    },
+    "validation": {
+      "documents": 4,
+      "share": 0.0513
+    },
+    "leakage_checked": true
+  },
+  "sources": {
+    "hf-wikipedia-bn": {
+      "id": "hf-wikipedia-bn",
+      "name": "Bengali Wikipedia (Wikimedia dump subset via Hugging Face)",
+      "language": "bn",
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "Wikimedia Foundation and Bengali Wikipedia contributors",
+      "url": "https://huggingface.co/datasets/wikimedia/wikipedia",
+      "documents": 19,
+      "characters": 456473,
+      "share_of_documents": 0.2436
+    },
+    "hf-wikipedia-en": {
+      "id": "hf-wikipedia-en",
+      "name": "English Wikipedia (Wikimedia dump subset via Hugging Face)",
+      "language": "en",
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "Wikimedia Foundation and English Wikipedia contributors",
+      "url": "https://huggingface.co/datasets/wikimedia/wikipedia",
+      "documents": 19,
+      "characters": 590881,
+      "share_of_documents": 0.2436
+    },
+    "hf-fineweb2-bn": {
+      "id": "hf-fineweb2-bn",
+      "name": "FineWeb-2 Bengali (ben_Beng)",
+      "language": "bn",
+      "license": "ODC-BY-1.0",
+      "license_url": "https://opendatacommons.org/licenses/by/1-0/",
+      "attribution": "FineWeb-2 contributors (Hugging Face)",
+      "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-2",
+      "documents": 20,
+      "characters": 78706,
+      "share_of_documents": 0.2564
+    },
+    "hf-fineweb-en": {
+      "id": "hf-fineweb-en",
+      "name": "FineWeb English (sample-10BT)",
+      "language": "en",
+      "license": "ODC-BY-1.0",
+      "license_url": "https://opendatacommons.org/licenses/by/1-0/",
+      "attribution": "FineWeb contributors (Hugging Face)",
+      "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb",
+      "documents": 20,
+      "characters": 41832,
+      "share_of_documents": 0.2564
+    }
+  },
+  "characters": {
+    "min": 321,
+    "max": 82897,
+    "mean": 14972.97,
+    "median": 4513.5
+  },
+  "duplicates": {
+    "duplicate_ids": 0,
+    "duplicate_content_hashes": 0,
+    "raw_exact_duplicates_removed": 0,
+    "raw_near_duplicates_removed": 0
+  },
+  "filtering": {
+    "input_records": 80,
+    "kept_records": 78,
+    "dropped_records": 2,
+    "drop_reasons": {
+      "low_diversity": 1,
+      "too_short": 1
+    },
+    "pii_redactions": {
+      "email": 1,
+      "phone": 0
+    },
+    "documents_redacted": 1,
+    "by_source": {
+      "hf-fineweb-en": {
+        "input": 20,
+        "kept": 20,
+        "dropped": 0
+      },
+      "hf-fineweb2-bn": {
+        "input": 20,
+        "kept": 20,
+        "dropped": 0
+      },
+      "hf-wikipedia-bn": {
+        "input": 20,
+        "kept": 19,
+        "dropped": 1
+      },
+      "hf-wikipedia-en": {
+        "input": 20,
+        "kept": 19,
+        "dropped": 1
+      }
+    }
+  },
+  "collection": {
+    "raw_manifest_date": "2026-12-30",
+    "raw_total_records": 80,
+    "raw_sources": [
+      {
+        "id": "hf-wikipedia-bn",
+        "status": "ok",
+        "records": 20,
+        "requests": 1
+      },
+      {
+        "id": "hf-wikipedia-en",
+        "status": "ok",
+        "records": 20,
+        "requests": 1
+      },
+      {
+        "id": "hf-fineweb2-bn",
+        "status": "ok",
+        "records": 20,
+        "requests": 1
+      },
+      {
+        "id": "hf-fineweb-en",
+        "status": "ok",
+        "records": 20,
+        "requests": 1
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": [
+      {
+        "id": "documents_present",
+        "description": "Processed dataset contains at least one document",
+        "status": "pass",
+        "details": "documents=78"
+      },
+      {
+        "id": "schema_fields",
+        "description": "Every document has the required fields, types, and non-empty text",
+        "status": "pass",
+        "details": "checked 78 documents"
+      },
+      {
+        "id": "derived_fields",
+        "description": "char_count, word_count, content_hash, and simhash match document text",
+        "status": "pass",
+        "details": "checked 78 documents"
+      },
+      {
+        "id": "unique_ids",
+        "description": "Document IDs are unique",
+        "status": "pass",
+        "details": "duplicate_ids=0"
+      },
+      {
+        "id": "unique_content_hashes",
+        "description": "Exact duplicate content hashes are absent from processed output",
+        "status": "pass",
+        "details": "duplicate_content_hashes=0"
+      },
+      {
+        "id": "documents_checksum",
+        "description": "Processed documents checksum and count match the clean manifest",
+        "status": "pass",
+        "details": "manifest_sha256=fb2cd35ea359... computed_sha256=fb2cd35ea359... manifest_count=78 documents=78"
+      },
+      {
+        "id": "length_bounds",
+        "description": "Every document length is within [200, 500000] characters",
+        "status": "pass",
+        "details": "violations=0 sample=[]"
+      },
+      {
+        "id": "language_consistency",
+        "description": "Every document language is supported and matches script detection",
+        "status": "pass",
+        "details": "violations=0 sample=[]"
+      },
+      {
+        "id": "language_distribution",
+        "description": "Every enabled source language is represented in the processed dataset",
+        "status": "pass",
+        "details": "required=['bn', 'en'] missing=[] distribution={'bn': {'documents': 39, 'share': 0.5, 'characters': 535179}, 'en': {'documents': 39, 'share': 0.5, 'characters': 632713}}"
+      },
+      {
+        "id": "train_validation_leakage",
+        "description": "Train and validation splits do not overlap and partition the dataset",
+        "status": "pass",
+        "details": "train=74 validation=4 leakage_checked=True"
+      },
+      {
+        "id": "source_provenance",
+        "description": "Every document preserves registry license, attribution, and source metadata",
+        "status": "pass",
+        "details": "checked 78 documents"
+      },
+      {
+        "id": "source_coverage",
+        "description": "Every enabled registry source contributed at least one document",
+        "status": "pass",
+        "details": "missing=[]"
+      },
+      {
+        "id": "raw_provenance_checksums",
+        "description": "Raw collection manifest is present, dated correctly, and raw file checksums match",
+        "status": "pass",
+        "details": "raw files verified"
+      },
+      {
+        "id": "filtering_metadata",
+        "description": "Clean manifest records filtering statistics consistent with output",
+        "status": "pass",
+        "details": "input=80 kept=78 dropped=2"
+      }
+    ]
+  },
+  "provenance": {
+    "documents_sha256": "fb2cd35ea359126e6143c72e8f752d641e10a6d717bffbca0a969b05a0f4a3b2",
+    "clean_manifest_sha256": "fb2cd35ea359126e6143c72e8f752d641e10a6d717bffbca0a969b05a0f4a3b2",
+    "raw_manifest": "2026-12-30T2026-12-30T14:38:23Z",
+    "config_sha256": "2313be646e2deb3f03c3116964228d4f2e1fa75005ca4b7d78c16f38bb79debe",
+    "registry_sha256": "566799eb800c09b711344296a75e9f0ac5de0eac8dd702ddad2fdbc52ff90199"
+  },
+  "reproducibility": {
+    "config_sha256": "2313be646e2deb3f03c3116964228d4f2e1fa75005ca4b7d78c16f38bb79debe",
+    "registry_sha256": "566799eb800c09b711344296a75e9f0ac5de0eac8dd702ddad2fdbc52ff90199",
+    "commands": [
+      "python scripts/validate_registry.py",
+      "python scripts/collect.py --date 2026-12-30",
+      "python scripts/clean.py --date 2026-12-30",
+      "python scripts/validate_dataset.py --date 2026-12-30",
+      "python scripts/build_report.py --date 2026-12-30"
+    ]
+  }
+}
