@@ -162,7 +162,7 @@ def collect_dataset(
         "schema_version": 1,
         "dataset": "71-AI",
         "date": date,
-        "run_id": f"{date}T{started_at}",
+        "run_id": started_at,
         "started_at": started_at,
         "completed_at": utc_now(),
         "config_sha256": _config_sha256(config),

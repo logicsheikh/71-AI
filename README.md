@@ -15,10 +15,10 @@ rules every contributor and agent must follow.
 
 | Phase | Description | Status |
 | --- | --- | --- |
-| 1 | Repository foundation, configs, tests, CI | In progress |
-| 2 | Dataset collection (source registry + collector) | Implemented |
-| 3 | Dataset cleaning and processing | Implemented |
-| 4 | Dataset validation, report, release packaging | Implemented |
+| 1 | Repository foundation, configs, tests, CI | Complete |
+| 2 | Dataset collection (source registry + collector) | Implemented + workflow validated |
+| 3 | Dataset cleaning and processing | Implemented + workflow validated |
+| 4 | Dataset validation, report, release packaging | Validation + report validated; release packaging implemented |
 | 5 | Custom tokenizer | Not started |
 | 6 | ≈70M decoder-only Transformer | Not started |
 | 7 | Pretraining pipeline | Not started |

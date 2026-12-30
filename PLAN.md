@@ -90,7 +90,7 @@ created as stubs.
 
 ## 4. Development Phases
 
-### Phase 1 — Repository Foundation — **in progress**
+### Phase 1 — Repository Foundation — **complete**
 
 - Create all directories and initial files.
 - Write `AGENTS.md` with development rules.
@@ -101,7 +101,7 @@ created as stubs.
 
 **Deliverable:** A working, testable repository foundation.
 
-### Phase 2 — Dataset Collection — **implemented, pending live workflow run**
+### Phase 2 — Dataset Collection — **implemented and validated on GitHub Actions**
 
 - Registry of data sources recording name, URL, language, license, and
   collection date.
@@ -115,7 +115,7 @@ created as stubs.
 
 **Deliverable:** Reproducible raw dataset collection.
 
-### Phase 3 — Dataset Cleaning and Processing — **implemented, pending live workflow run**
+### Phase 3 — Dataset Cleaning and Processing — **implemented and validated on GitHub Actions**
 
 - Unicode normalization for Bangla (NFC) and encoding checks.
 - Script-based language identification for Bangla and English.
@@ -128,7 +128,7 @@ created as stubs.
 
 **Deliverable:** Clean, structured Bangla-English dataset.
 
-### Phase 4 — Dataset Validation and Release — **validation implemented; release packaging implemented**
+### Phase 4 — Dataset Validation and Release — **validation + report validated on GitHub Actions; release packaging implemented**
 
 - Automated checks for schema correctness, language distribution, duplicate
   rates, missing values, document length distribution, train/validation
@@ -279,4 +279,9 @@ training, and honest evaluation.
 
 - **2026-12-30** — Repository created. Phase 1 foundation, Phase 2 source
   registry + collector, Phase 3 cleaning pipeline, and Phase 4 validation +
-  report implemented with tests. First live collection/report generated.
+  report implemented with tests.
+- **2026-12-30** — First live GitHub Actions runs succeeded: `tests.yml`
+  passed, `dataset-collect.yml` and `dataset-clean.yml` produced artifacts,
+  and `dataset-validate.yml` validated the dataset and committed the first
+  dataset statistics report (78 documents from 80 collected records, 39 bn /
+  39 en). Dataset release publishing has not been run yet.
