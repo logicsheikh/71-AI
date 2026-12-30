@@ -3,9 +3,9 @@
   "dataset": "71-AI",
   "dataset_version": "71-ai-dataset-2026-12-30",
   "date": "2026-12-30",
-  "generated_at": "2026-12-30T14:38:28Z",
+  "generated_at": "2026-12-30T14:49:10Z",
   "pipeline_version": "0.1.0",
-  "documents_sha256": "fb2cd35ea359126e6143c72e8f752d641e10a6d717bffbca0a969b05a0f4a3b2",
+  "documents_sha256": "7094c358b5baf867af946b028c6488f27a5c2358154f6f7221e295ff46da1a9e",
   "totals": {
     "documents": 78,
     "characters": 1167892,
@@ -203,7 +203,7 @@
         "id": "documents_checksum",
         "description": "Processed documents checksum and count match the clean manifest",
         "status": "pass",
-        "details": "manifest_sha256=fb2cd35ea359... computed_sha256=fb2cd35ea359... manifest_count=78 documents=78"
+        "details": "manifest_sha256=7094c358b5ba... computed_sha256=7094c358b5ba... manifest_count=78 documents=78"
       },
       {
         "id": "length_bounds",
@@ -256,9 +256,9 @@
     ]
   },
   "provenance": {
-    "documents_sha256": "fb2cd35ea359126e6143c72e8f752d641e10a6d717bffbca0a969b05a0f4a3b2",
-    "clean_manifest_sha256": "fb2cd35ea359126e6143c72e8f752d641e10a6d717bffbca0a969b05a0f4a3b2",
-    "raw_manifest": "2026-12-30T2026-12-30T14:38:23Z",
+    "documents_sha256": "7094c358b5baf867af946b028c6488f27a5c2358154f6f7221e295ff46da1a9e",
+    "clean_manifest_sha256": "7094c358b5baf867af946b028c6488f27a5c2358154f6f7221e295ff46da1a9e",
+    "raw_manifest": "2026-12-30T14:49:00Z",
     "config_sha256": "2313be646e2deb3f03c3116964228d4f2e1fa75005ca4b7d78c16f38bb79debe",
     "registry_sha256": "566799eb800c09b711344296a75e9f0ac5de0eac8dd702ddad2fdbc52ff90199"
   },

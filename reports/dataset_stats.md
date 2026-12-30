@@ -3,9 +3,9 @@
 - **Dataset:** 71-AI
 - **Version:** `71-ai-dataset-2026-12-30`
 - **Collection date (UTC):** 2026-12-30
-- **Report generated (UTC):** 2026-12-30T14:38:28Z
+- **Report generated (UTC):** 2026-12-30T14:49:10Z
 - **Validation:** PASSED
-- **Documents SHA-256:** `fb2cd35ea359126e6143c72e8f752d641e10a6d717bffbca0a969b05a0f4a3b2`
+- **Documents SHA-256:** `7094c358b5baf867af946b028c6488f27a5c2358154f6f7221e295ff46da1a9e`
 
 ## Summary
 
@@ -85,7 +85,7 @@ Attribution and license URLs for each source are recorded in `dataset/sources/re
 | `derived_fields` — char_count, word_count, content_hash, and simhash match document text | PASS | checked 78 documents |
 | `unique_ids` — Document IDs are unique | PASS | duplicate_ids=0 |
 | `unique_content_hashes` — Exact duplicate content hashes are absent from processed output | PASS | duplicate_content_hashes=0 |
-| `documents_checksum` — Processed documents checksum and count match the clean manifest | PASS | manifest_sha256=fb2cd35ea359... computed_sha256=fb2cd35ea359... manifest_count=78 documents=78 |
+| `documents_checksum` — Processed documents checksum and count match the clean manifest | PASS | manifest_sha256=7094c358b5ba... computed_sha256=7094c358b5ba... manifest_count=78 documents=78 |
 | `length_bounds` — Every document length is within [200, 500000] characters | PASS | violations=0 sample=[] |
 | `language_consistency` — Every document language is supported and matches script detection | PASS | violations=0 sample=[] |
 | `language_distribution` — Every enabled source language is represented in the processed dataset | PASS | required=['bn', 'en'] missing=[] distribution={'bn': {'documents': 39, 'share': 0.5, 'characters': 535179}, 'en': {'documents': 39, 'share': 0.5, 'characters': 632713}} |
@@ -99,7 +99,7 @@ Attribution and license URLs for each source are recorded in `dataset/sources/re
 
 - Registry SHA-256: `566799eb800c09b711344296a75e9f0ac5de0eac8dd702ddad2fdbc52ff90199`
 - Config SHA-256: `2313be646e2deb3f03c3116964228d4f2e1fa75005ca4b7d78c16f38bb79debe`
-- Raw collection run ID: `2026-12-30T2026-12-30T14:38:23Z`
+- Raw collection run ID: `2026-12-30T14:49:00Z`
 - Commands:
 
 ```bash
